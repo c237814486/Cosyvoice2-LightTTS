@@ -20,13 +20,13 @@ async def health_check(httpserver_manager: HttpServerManager, g_id_gen, lora_sty
             for language in set(dict_language.values()):
                 request_dict = {
                     "tts_model_name": style,
-                    "text": "good",
+                    "text": "hello world",
                     "text_id": str(uuid.uuid4()),
                     "text_language": language,
                     "ref_free": False,
                     "return_format": "json",
                 }         
-                check_request(request_dict, lora_styles)
+                check_request(request_dict)
 
                 request_id = g_id_gen.generate_id()
                 results_generator = httpserver_manager.generate(request_dict, request_id)

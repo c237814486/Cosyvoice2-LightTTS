@@ -26,7 +26,7 @@ class TTS2DecodeModelRpcServer(rpyc.Service):
                         '{}/hift.pt'.format(model_dir))
         self.fp16 = True
         load_jit = False
-        load_trt = True
+        load_trt = False
         if load_jit:
             self.model.load_jit('{}/flow.encoder.{}.zip'.format(model_dir, 'fp16' if self.fp16 is True else 'fp32'))
         if load_trt:

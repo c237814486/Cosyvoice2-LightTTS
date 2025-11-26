@@ -77,7 +77,7 @@ class CosyVoiceFrontEnd:
                                               {self.campplus_session.get_inputs()[0].name: feat.unsqueeze(dim=0).cpu().numpy()})[0].flatten().tolist()
         embedding = torch.tensor([embedding]).to(self.device)
         time2 = time.time()
-        print('time ca:', time2 - time1)
+        # print('time ca:', time2 - time1)
         return embedding
 
     def _extract_speech_feat(self, speech):

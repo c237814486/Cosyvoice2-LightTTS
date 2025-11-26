@@ -18,7 +18,6 @@ class TTSBitstreamClient:
             # 发送初始化参数
             init_params = {
                 "spk_id": "test_speaker",  # 或者使用具体的spk_id
-                "tts_model_name": "default"
             }
             await ws.send(json.dumps(init_params))
             print("📤 发送初始化参数")

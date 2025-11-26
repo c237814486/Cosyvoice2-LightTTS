@@ -48,5 +48,10 @@ prompt_config = {
                 "中性": {"prompt_wav": find_prompt_audio_path("asaki_short.wav"),
                         "prompt_text": "难道一直没有发现主播不太喜欢这个梗么，然后他就一直评论一直评论，然后我就把他删了。"
                         }
+    },
+    "HT":{
+                "中性": {"prompt_wav": find_prompt_audio_path("tts_free_test_068.wav"),
+                        "prompt_text": "对，然后我当时上的小学是西苑小学。"
+                        }
     }
 }
