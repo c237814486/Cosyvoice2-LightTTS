@@ -1,10 +1,14 @@
 __pycache__/
-.pyc
 build
 dist
+
 *.egg-info
+*.so
+
 .idea
 .vscode
+.pyc
+
 test
-tts_test
+outs
 logs

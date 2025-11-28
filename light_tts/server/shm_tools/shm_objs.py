@@ -17,10 +17,10 @@ class SharedArray:
         dtype_byte_num = np.array([1], dtype=dtype).dtype.itemsize
         dest_size = np.prod(shape) * dtype_byte_num
         try:
-            shm = shared_memory.SharedMemory(name=name, create=True, size=dest_size)
+            shm = shared_memory.SharedMemory(name=name, create=True, size=int(dest_size))
             logger.info(f"create shm {name}")
         except Exception as e:
-            shm = shared_memory.SharedMemory(name=name, create=False, size=dest_size)
+            shm = shared_memory.SharedMemory(name=name, create=False, size=int(dest_size))
             logger.info(f"link shm {name} {str(e)}")
         
         if shm.size != dest_size:
@@ -28,10 +28,10 @@ class SharedArray:
             shm.unlink()
             shm.close()
             try:
-                shm = shared_memory.SharedMemory(name=name, create=True, size=dest_size)
+                shm = shared_memory.SharedMemory(name=name, create=True, size=int(dest_size))
                 logger.info(f"create shm {name}")
             except Exception as e:
-                shm = shared_memory.SharedMemory(name=name, create=False, size=dest_size)
+                shm = shared_memory.SharedMemory(name=name, create=False, size=int(dest_size))
                 logger.info(f"link shm {name} error {str(e)}")
 
 

@@ -1,11 +1,11 @@
-import ttsfrd
+# import ttsfrd
 import os
 import sys
 import json
 from cosyvoice.utils.frontend_utils import is_only_punctuation
 
 
-frd = ttsfrd.TtsFrontendEngine()
+# frd = ttsfrd.TtsFrontendEngine()
 
 # 获取当前文件所在目录，考虑打包环境
 def get_root_dir():
@@ -82,8 +82,8 @@ def _lazy_init():
     return True
 
 # 延迟初始化标志
-_lazy_init()
-initialized = True
+# _lazy_init()
+# initialized = True
 
 def text_normalize(text, split=True, text_frontend=True):
     if text_frontend is False:
