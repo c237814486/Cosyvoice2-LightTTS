@@ -1,10 +1,23 @@
 import zmq
 import zmq.asyncio
 import asyncio
-import uvloop
 import time
 
-asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
+
+# import uvloop
+# asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
+import sys
+UVICORN_LOOP_CONFIG = "asyncio" 
+try:
+    if sys.platform != 'win32':
+        import uvloop
+        asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
+        UVICORN_LOOP_CONFIG = "uvloop"
+    else:
+        pass 
+except ImportError:
+    pass
+
 from light_tts.utils.config_utils import get_config_json
 from light_tts.utils.log_utils import init_logger
 from ..io_struct import AbortReq, ReqError

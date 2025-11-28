@@ -18,13 +18,26 @@
 import io
 import asyncio
 import torch
-import uvloop
+
+# import uvloop
+# asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
+import sys
+UVICORN_LOOP_CONFIG = "asyncio" 
+try:
+    if sys.platform != 'win32':
+        import uvloop
+        asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
+        UVICORN_LOOP_CONFIG = "uvloop"
+    else:
+        pass 
+except ImportError:
+    pass
+
 import hashlib
 import base64
 import time
 import copy
 import os
-asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
 import argparse
 import json
 from http import HTTPStatus
@@ -65,7 +78,16 @@ from light_tts.utils.param_utils import check_request
 from light_tts.utils.health_utils import health_check
 from light_tts.static_config import dict_language
 from light_tts.server.io_struct import AbortReq, ReqError
-from light_tts.utils.common import text_normalize
+try:
+    from light_tts.utils.common import text_normalize
+except ImportError:
+    # print("failed to import ttsfrd, use WeTextProcessing instead")
+    # from tn.chinese.normalizer import Normalizer as ZhNormalizer
+    # from tn.english.normalizer import Normalizer as EnNormalizer
+    from third_party.text_norm_lib.text_normlization import TextNormalizer as ZhNormalizer
+    from third_party.text_norm_lib.text_normlization import TextNormalizer as EnNormalizer
+    use_ttsfrd = False
+
 from light_tts.utils.text_norm_lib.text_normlization import TextNormalizer
 from cosyvoice.utils.file_utils import load_wav
 
@@ -825,7 +847,7 @@ def main():
         port=args.port,
         log_level="debug",
         timeout_keep_alive=TIMEOUT_KEEP_ALIVE,
-        loop="uvloop",
+        loop=UVICORN_LOOP_CONFIG,
     )
 
 
@@ -925,7 +947,7 @@ def normal_start(args):
         port=args.port,
         log_level="debug",
         timeout_keep_alive=TIMEOUT_KEEP_ALIVE,
-        loop="uvloop",
+        loop=UVICORN_LOOP_CONFIG,
     )
 
 if __name__ == "__main__":

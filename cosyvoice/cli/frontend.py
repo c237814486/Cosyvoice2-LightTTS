@@ -28,9 +28,11 @@ try:
     import ttsfrd
     use_ttsfrd = True
 except ImportError:
-    print("failed to import ttsfrd, use WeTextProcessing instead")
-    from tn.chinese.normalizer import Normalizer as ZhNormalizer
-    from tn.english.normalizer import Normalizer as EnNormalizer
+    # print("failed to import ttsfrd, use WeTextProcessing instead")
+    # from tn.chinese.normalizer import Normalizer as ZhNormalizer
+    # from tn.english.normalizer import Normalizer as EnNormalizer
+    from third_party.text_norm_lib.text_normlization import TextNormalizer as ZhNormalizer
+    from third_party.text_norm_lib.text_normlization import TextNormalizer as EnNormalizer
     use_ttsfrd = False
 from cosyvoice.utils.frontend_utils import contains_chinese, replace_blank, replace_corner_mark, remove_bracket, spell_out_number, split_paragraph, is_only_punctuation
 
